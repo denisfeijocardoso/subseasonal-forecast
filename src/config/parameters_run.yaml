@@ -1,0 +1,24 @@
+bases:
+  subc:
+    climatology:
+      start_year: 1999
+      end_year: 2016
+
+variables:
+  - prec
+  - t2mt
+
+calibrations:
+  - regr
+  - cox
+  - nocalib
+
+periods:
+  week01: [0, 7]
+  week02: [7, 14]
+  week03: [14, 21]
+  week04: [21, 28]
+  fort01: [0, 14]
+  fort02: [14, 28]
+  3wks01: [0, 21]
+  mnth01: [0, 30]

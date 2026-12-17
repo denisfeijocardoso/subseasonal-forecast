@@ -1,0 +1,74 @@
+coordinates:
+  latitude_order: ascending
+  longitude_order: ascending
+  longitude_convention: "0_360"
+
+models:
+
+  cfs:
+    base: subc
+    version: 2
+    title: NCEP_CFS
+    directory: cfs
+    dims_by_product:
+      hindcast:
+        member: S
+    hindcast:
+      precipitation_factor: 86400
+    forecast:
+      precipitation_factor: 86400
+
+  esrl:
+    base: subc
+    version:
+    title: ESRL_FIM
+    directory: esrl
+    hindcast:
+      precipitation_factor: 86400
+    forecast:
+      precipitation_factor: 86400
+
+  gefs:
+    base: subc
+    version: 12
+    title: EMC_GEFS
+    directory: gefs
+    hindcast:
+      precipitation_factor: 1
+    forecast:
+      precipitation_factor: 86400
+
+  bam:
+    base: subc
+    version: 1.2
+    title: CPTEC_BAM1.2
+    directory: bam12
+    dims:
+      time: time
+      member: ens
+      lat: lat
+      lon: lon
+    hindcast:
+      precipitation_factor: 1
+    forecast:
+      precipitation_factor: 1
+    variables:
+      t2mt: tp
+
+bases:
+
+  subc:
+
+    multimodel_version: 1
+
+    dims:
+      time: L
+      member: M
+      lat: Y
+      lon: X
+
+    models:
+      - cfs
+      - esrl
+      - gefs
+      - bam

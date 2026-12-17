@@ -1,0 +1,10 @@
+variables:
+  prec:
+    model_variable: pr
+    observation_variable: precip
+    aggregation: sum
+
+  t2mt:
+    model_variable: tas
+    observation_variable: t2m
+    aggregation: mean

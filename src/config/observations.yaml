@@ -1,0 +1,36 @@
+observations:
+  prec:
+    available: true
+    source: gpcp
+    directory: gpcp
+    filename: "gpcp_v01r03_daily_d{date:%Y%m%d}.nc"
+    variable: precip
+    dimensions:
+      time: time
+      member: member
+      lat: latitude
+      lon: longitude
+    daily_units:
+      - mm/day
+    aggregated_units: mm
+    minimum_valid_value: 0.0
+    negative_values: nan
+
+  t2mt:
+    available: true
+    source: era5
+    directory: era5
+    filename: "era5_t2mt_daily_{date:%Y%m%d}.nc"
+    variable: t2m
+    dimensions:
+      time: time
+      member: member
+      lat: latitude
+      lon: longitude
+    unit_conversion:
+      scale_factor: 1.0
+      add_offset: -273.15
+      units: degC
+    daily_units:
+      - degC
+    aggregated_units: degC
